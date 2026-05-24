@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pie Chart</title>
+
+  <!-- Google Charts Loader -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <script>
+    // Load chart package
+    google.charts.load('current', {'packages':['corechart']});
+
+    // Draw chart when loaded
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+
+      // DATA
+      var data = google.visualization.arrayToDataTable([
+        ['Category', 'Amount'],
+
+        ['Cube', 10],
+        ['Ship', 15],
+        ['Ball', 8],
+        ['UFO', 12],
+        ['Wave', 20],
+        ['Robot', 5],
+        ['Spider', 9],
+        ['Swing', 14],
+        ['Nerve Control', 7],
+        ['Memory', 11],
+        ['Learny', 13],
+        ['Duals', 6],
+        ['Chokepoints', 18],
+        ['High CPS', 4],
+        ['Timings', 16],
+        ['Flow', 3],
+        ['Overall', 17],
+        ['Gimmicky', 2],
+        ['Fast-Paced', 19],
+        ['Slow-Paced', 1]
+      ]);
+
+      // SETTINGS
+      var options = {
+        title: 'Skillset Profile: Level',
+
+        width: 900,
+        height: 700,
+
+        // 0 = normal pie chart
+        // 0.4 = donut chart
+        pieHole: 0,
+        
+        // CUSTOM COLORS
+        colors: [
+          '#3366CC',
+          '#DC3912',
+          '#FF9900',
+          '#109618',
+          '#990099',
+          '#0099C6',
+          '#DD4477',
+          '#66AA00',
+          '#B82E2E',
+          '#316395',
+          '#994499',
+          '#22AA99',
+          '#AAAA11',
+          '#6633CC',
+          '#E67300',
+          '#8B0707',
+          '#651067',
+          '#329262',
+          '#5574A6',
+          '#3B3EAC'
+        ]
+      };
+
+      // CREATE CHART
+      var chart = new google.visualization.PieChart(
+        document.getElementById('piechart')
+      );
+
+      chart.draw(data, options);
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Chart appears here -->
+  <div id="piechart"></div>
+</body>
+</html>
